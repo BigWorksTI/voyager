@@ -240,6 +240,8 @@ class VoyagerBreadController extends Controller
      */
     public function addRelationship(Request $request)
     {
+        $this->authorize('browse_bread');
+
         $relationshipField = $this->getRelationshipField($request);
 
         if (!class_exists($request->relationship_model)) {
@@ -347,6 +349,8 @@ class VoyagerBreadController extends Controller
      */
     public function deleteRelationship($id)
     {
+        $this->authorize('browse_bread');
+
         Voyager::model('DataRow')->destroy($id);
 
         return back()->with([
