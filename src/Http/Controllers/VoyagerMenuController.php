@@ -102,6 +102,10 @@ class VoyagerMenuController extends Controller
 
     public function order_item(Request $request)
     {
+        $menu = Voyager::model('Menu')->findOrFail($request->route('menu'));
+
+        $this->authorize('edit', $menu);
+
         $menuItemOrder = json_decode($request->input('order'));
 
         $this->orderMenu($menuItemOrder, null);
